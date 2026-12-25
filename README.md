@@ -4,7 +4,7 @@ Three Lovelace cards for smart plugs that report power (W) and energy (kWh): a t
 
 ![Plug energy table: power now, cost today and this month, one row per plug](images/table.png)
 
-I wanted one page that shows what each plug draws right now and what it cost this month, at the price that applied at the time. If you have solar panels or a battery, look at [power-flow-card-plus](https://github.com/flixlix/power-flow-card-plus), these cards only know consumption.
+The cards show what each plug draws right now and what it cost this month, at the price that applied at the time. If you have solar panels or a battery, look at [power-flow-card-plus](https://github.com/flixlix/power-flow-card-plus), these cards only know consumption.
 
 ## Install
 
@@ -119,7 +119,7 @@ Same `devices` as the table and the same totals for today and this month, 8 devi
 - If Home Assistant shows a "units changed" repair for an energy sensor, fix it first, or its month can come out empty.
 - Tested on Home Assistant 2026.12.2.
 
-At home I run an earlier French version of these cards, with six SONOFF S60ZBTPF plugs on ZHA. On that data, the table here gives the same kWh and cost for this month and the last one.
+An earlier French version of these cards runs with six SONOFF S60ZBTPF plugs on ZHA. On that data, the table here gives the same kWh and cost for this month and the last one.
 
 What changed between versions is in [CHANGELOG.md](CHANGELOG.md). The version in use shows in the browser console.
 
