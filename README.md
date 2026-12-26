@@ -4,7 +4,7 @@ Three Lovelace cards for smart plugs that report power (W) and energy (kWh): a t
 
 ![Plug energy table: power now, cost today and this month, one row per plug](images/table.png)
 
-The cards show what each plug draws right now and what it cost this month, at the price that applied at the time. If you have solar panels or a battery, look at [power-flow-card-plus](https://github.com/flixlix/power-flow-card-plus), these cards only know consumption.
+The cards show what each plug draws right now and what it cost this month, at the price that applied at the time. These cards only know consumption, not solar panels or a battery.
 
 ## Install
 
@@ -109,17 +109,18 @@ devices:
     energy: sensor.desk_plug_energy
 ```
 
-Same `devices` as the table and the same totals for today and this month, 8 devices at most. The dots go faster when the plug draws more. You can drag the plugs around, their places are kept in the browser.
+Same `devices` as the table and the same totals for today and this month, 8 devices at most. The dots go faster when the plug draws more. You can drag the plugs around (on a phone, start sideways), their places are kept in the browser.
 
 ## Limits
 
 - Days and months follow the time zone set in Home Assistant, like its own statistics. If that zone is half an hour off (India for example), the first half hour of a month isn't counted, because the statistics are hourly.
 - `subscription` is the fee of today, past months show it too.
 - The form of the visual editor is in English only.
+- A power sensor that is unavailable is left out of the total.
 - If Home Assistant shows a "units changed" repair for an energy sensor, fix it first, or its month can come out empty.
 - Tested on Home Assistant 2026.12.2.
 
-An earlier French version of these cards runs with six SONOFF S60ZBTPF plugs on ZHA. On that data, the table here gives the same kWh and cost for this month and the last one.
+The totals were checked against the statistics of six SONOFF S60ZBTPF plugs on ZHA: same kWh for this month and the last one.
 
 What changed between versions is in [CHANGELOG.md](CHANGELOG.md). The version in use shows in the browser console.
 

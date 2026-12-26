@@ -315,6 +315,32 @@ test("table: an answer for the previous config is dropped when the card is edite
   assert.equal(text(card, "sum"), "€0.89");
 });
 
+test("flow: a drag the browser cancels to scroll the page leaves the plug where it was", async () => {
+  const flow = await show("plug-power-flow", { devices: config().devices }, hassWith(states(), rows));
+  flow.shadowRoot.getElementById("zone").getBoundingClientRect = () => ({ width: 400, height: 400 });
+  const plug = flow.shadowRoot.getElementById("d0");
+  plug.setPointerCapture = () => {};
+  const send = (type, x, y) => plug.dispatchEvent(new window.MouseEvent(type, { bubbles: true, button: 0, clientX: x, clientY: y }));
+  const before = JSON.stringify(flow._places), stored = localStorage.getItem(flow._store);
+  send("pointerdown", 100, 100); send("pointermove", 100, 140); send("pointercancel", 100, 140);
+  assert.equal(JSON.stringify(flow._places), before);
+  assert.equal(localStorage.getItem(flow._store), stored);
+  send("pointerdown", 100, 100); send("pointermove", 140, 100); send("pointerup", 140, 100);
+  assert.notEqual(JSON.stringify(flow._places), before);
+  assert.notEqual(localStorage.getItem(flow._store), stored);
+  localStorage.removeItem(flow._store);
+  assert.match(flow.shadowRoot.innerHTML, /touch-action:pan-y/);
+});
+
+test("table: Space opens a row like Enter", async () => {
+  const table = await show("plug-energy-table", config(), hassWith(states(), rows));
+  const row = table.shadowRoot.querySelector(".row");
+  let opened = 0;
+  table.addEventListener("hass-more-info", () => opened++);
+  for (const key of ["Enter", " ", "a"]) row.dispatchEvent(new window.KeyboardEvent("keydown", { key, bubbles: true }));
+  assert.equal(opened, 2);
+});
+
 test("the visual editor offers every documented option", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8"), offered = new Set();
   for (const type of ["plug-energy-table", "plug-power-graph", "plug-power-flow"]) {

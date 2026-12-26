@@ -4,7 +4,7 @@
  *   custom:plug-power-flow    the total in the middle, the plugs around it
  * They only read states, history and long-term statistics. MIT licence. */
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const HOUR = 3600e3;
 const REFRESH = 5 * 60e3, RETRY = 30e3;   // statistics are read every 5 minutes, 30 s after a failure
 
@@ -422,7 +422,7 @@ class PlugEnergyTable extends PlugCard {
       if (row) this._moreInfo(list(c.devices[row.dataset.i].power)[0]);
     };
     this._el("rows").addEventListener("click", open);
-    this._el("rows").addEventListener("keydown", (ev) => { if (ev.key === "Enter") open(ev); });
+    this._el("rows").addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(ev); } });
     this._el("prev").addEventListener("click", () => this._go(-1));
     this._el("next").addEventListener("click", () => this._go(1));
   }
@@ -567,6 +567,11 @@ class PlugPowerGraph extends PlugCard {
       .big { font-size:26px; }
       #diff { text-align:right; }
       #diff b { display:block; font-weight:500; font-size:15px; }
+      ha-card { container-type:inline-size; }
+      @container (max-width: 520px) {
+        .values { grid-template-columns:1fr; } .values > :first-child { grid-column:1; }
+        #diff { text-align:center; } #diff b { display:inline; margin-right:6px; }
+      }
       .graph { position:relative; flex:1 1 auto; min-height:150px; margin-top:12px; }
       #y { position:absolute; left:0; top:0; bottom:20px; width:46px; }
       #y span { position:absolute; right:6px; transform:translateY(-50%); }
@@ -752,7 +757,7 @@ class PlugPowerFlow extends PlugCard {
       .centre ha-icon { --mdc-icon-size:26px; color:var(--secondary-text-color); }
       .centre .big { font-size:30px; }
       .device { position:absolute; transform:translate(-50%,-50%); width:24%; min-width:104px; max-width:230px; box-sizing:border-box; padding:9px 11px;
-                border-radius:18px; background:var(--secondary-background-color); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+                border-radius:18px; background:var(--secondary-background-color); cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
       .device.drag { cursor:grabbing; outline:1px solid var(--primary-color); z-index:1; }
       .name { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--secondary-text-color); }
       .name ha-icon { --mdc-icon-size:16px; flex:none; }
@@ -797,9 +802,11 @@ class PlugPowerFlow extends PlugCard {
       this._place();
     });
     const end = (ev) => {
-      const moved = from?.moved, pressed = Boolean(from);
+      const moved = from?.moved, pressed = Boolean(from), place = from?.place;
       from = null; e.classList.remove("drag");
-      if (moved) {
+      if (moved && ev.type === "pointercancel") {   // the page scrolls instead: back where it was
+        this._places[i] = place; this._place();
+      } else if (moved) {
         try { localStorage.setItem(this._store, JSON.stringify(this._places)); } catch { /* private window */ }
         this._el("reset").hidden = false;
       } else if (pressed && ev.type === "pointerup") this._moreInfo(list(this._config.devices[i].power)[0]);
