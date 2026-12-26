@@ -385,7 +385,7 @@ class PlugEnergyTable extends PlugCard {
       .track.idle i { animation:none; }
       @keyframes travel { 0% { transform:translateX(0); opacity:0; } 15%, 85% { opacity:1; } 100% { transform:translateX(44px); opacity:0; } }
       .today { grid-area:today; text-align:right; line-height:1.25; }
-      .today span { display:block; font-size:13px; color:var(--primary-text-color); font-variant-numeric:tabular-nums; }
+      .today span { display:block; white-space:nowrap; font-size:13px; color:var(--primary-text-color); font-variant-numeric:tabular-nums; }
       .today .small { font-size:11px; color:var(--secondary-text-color); }
       .bar { grid-area:bar; height:4px; border-radius:2px; background:var(--divider-color); overflow:hidden; }
       .bar i { display:block; height:100%; width:0; border-radius:2px; background:var(--primary-color); }
@@ -399,7 +399,7 @@ class PlugEnergyTable extends PlugCard {
         .head { display:none; }
         .row { grid-template-columns:20px 1fr auto auto; gap:2px 10px;
                grid-template-areas:"icon name name now" ". today energy cost" ". bar bar bar" ". details details details"; }
-        .today { text-align:left; display:flex; gap:6px; align-items:baseline; }
+        .today { text-align:left; display:flex; flex-wrap:wrap; gap:0 6px; align-items:baseline; }
       }
       @media (prefers-reduced-motion: reduce) { .ring circle, .track i { animation:none; } }
     </style>
