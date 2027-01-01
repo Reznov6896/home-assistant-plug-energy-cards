@@ -71,6 +71,8 @@ If a source stops answering or sends something odd, the last prices stay. After 
 
 The integration also gives you entities for automations: the current price, the period (peak, off-peak...) and the Tempo colours of today and tomorrow. The price sensor works in the Energy dashboard too.
 
+If you have an Anker 250W charging station (A2345), the [Anker Bluetooth integration](https://github.com/Reznov6896/anker-bluetooth-integration-a2345) can use the price sensor and the Plan list from here.
+
 The official prices come from the [CRE files on data.gouv.fr](https://www.data.gouv.fr/fr/datasets/historique-des-tarifs-reglementes-de-vente-delectricite-pour-les-consommateurs-residentiels/), the colours from [api-couleur-tempo.fr](https://www.api-couleur-tempo.fr/), a community service. This project isn't affiliated with either of them. The CRE file can change a few weeks after the prices do. When it does, the hours since the change get the right price, up to 40 days back.
 
 ### How the cost is calculated
