@@ -7,7 +7,7 @@ Object.assign(globalThis, { window, document: window.document, HTMLElement: wind
   ResizeObserver: class { observe() {} disconnect() {} } });
 
 export const HOUR = 3600e3;
-export const cards = await import("../plug-energy-cards.js");
+export const cards = await import("../../custom_components/plug_energy_cards/www/plug-energy-cards.js");
 
 export const sensor = (state, unit, extra = {}) => ({ state: String(state), attributes: { unit_of_measurement: unit, ...extra } });
 

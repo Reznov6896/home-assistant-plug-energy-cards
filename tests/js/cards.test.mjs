@@ -45,7 +45,7 @@ test("table: units, today, month, cost and subscription", async () => {
   assert.equal(text(card, "sum"), "€0.89");
   assert.equal(text(card, "sum2"), "6.80 kWh");
   assert.equal(text(card, "fee"), "+ €10.00 subscription = €10.89");
-  assert.equal(text(card, "foot"), "current price €0.30/kWh");
+  assert.equal(text(card, "foot"), "now €0.30/kWh");
 });
 
 test("table: the biggest consumer of the month comes first, a click opens its sensor", async () => {
@@ -73,7 +73,7 @@ test("table: the arrows stop at the first month with data", async () => {
 test("table: a fixed price works, no price shows energy only", async () => {
   const fixed = await show("plug-energy-table", { ...config(), price: 0.5, subscription: 4 }, hassWith(states(), rows));
   assert.equal(text(fixed, "sum"), "€3.40");
-  assert.equal(text(fixed, "foot"), "current price €0.50/kWh");
+  assert.equal(text(fixed, "foot"), "now €0.50/kWh");
   const none = await show("plug-energy-table", { ...config(), price: undefined }, hassWith(states(), rows));
   assert.equal(text(none, "sum"), "6.80 kWh");
   assert.equal(text(none, "today"), "1.80 kWh");
@@ -143,7 +143,7 @@ test("table: a price in cents", async () => {
   const cents = (msg, id) => (id === "sensor.price" ? rows(msg, id).map((r) => ({ ...r, mean: r.mean * 100 })) : rows(msg, id));
   const card = await show("plug-energy-table", config(), hassWith(s, cents));
   assert.equal(text(card, "sum"), "€0.89");
-  assert.equal(text(card, "foot"), "current price €0.30/kWh");
+  assert.equal(text(card, "foot"), "now €0.30/kWh");
 });
 
 test("table: a daily counter that started late doesn't hide what the statistics know", async () => {
@@ -215,8 +215,9 @@ test("graph: sums the sensors in watts and keeps the last range picked", async (
   const c = { entities: ["sensor.a_power", "sensor.b_power"] };
   const card = await show("plug-power-graph", c, hassWith(states(), history));
   assert.equal(text(card, "value"), "1.52 kW");
-  assert.equal(text(card, "summary"), "average 1.05 kW · highest 15 min average 1.10 kW");
+  assert.equal(text(card, "summary"), "24 h average 1.05 kW · 15 min peak 1.10 kW");
   assert.match(text(card, "diff"), /^\+470 W\+45% vs average$/);
+  assert.equal(text(card, "title"), "Power · 24 h");
   card.shadowRoot.querySelector('[data-h="720"]').click();
   await settle();
   assert.equal(card._hass.calls.at(-1).type, "recorder/statistics_during_period");
@@ -230,6 +231,35 @@ test("graph: a gap in the data is a gap in the line", async () => {
   const gap = (msg) => { const s = Date.parse(msg.start_time) / 1000; return [{ s: "10", lu: s }, { s: "unknown", lu: s + 3600 }, { s: "10", lu: s + 7200 }]; };
   const card = await show("plug-power-graph", { entities: "sensor.b_power" }, hassWith(states(), gap));
   assert.equal(card.shadowRoot.querySelector(".line").getAttribute("d").match(/M/g).length, 2);
+});
+
+test("graph: the line is rounded and stays inside the drawing", async () => {
+  localStorage.clear();
+  const jump = (msg) => { const s = Date.parse(msg.start_time) / 1000; return [{ s: "0", lu: s }, { s: "2000", lu: s + 7200 }, { s: "0", lu: s + 10800 }]; };
+  const card = await show("plug-power-graph", { entities: "sensor.b_power" }, hassWith(states(), jump));
+  const line = card.shadowRoot.querySelector(".line").getAttribute("d"), y = [...line.matchAll(/,(-?[\d.]+)/g)].map((m) => Number(m[1]));
+  assert.ok(line.includes("C"));
+  assert.ok(Math.min(...y) >= 0 && Math.max(...y) <= 150, line);
+  assert.equal(card.shadowRoot.getElementById("end").hidden, false);
+});
+
+test("a card follows the theme unless it is told to be black, and only the page touches the bar above", async () => {
+  const bar = document.createElement("hui-root"), entities = ["sensor.a_power"], place = (config) => {
+    const card = document.createElement("plug-power-graph");
+    card.setConfig({ entities, ...config });
+    bar.append(card);
+    card.hass = hassWith(states(), history);
+    return card;
+  };
+  document.body.append(bar);
+  const colour = () => bar.style.getPropertyValue("--app-header-background-color"), black = (card) => card.shadowRoot.innerHTML.includes("--primary-color:#4db6ac");
+  assert.equal(black(place({})), false);
+  assert.equal(black(place({ look: "black" })), true);
+  assert.equal(colour(), "");
+  const page = place({ look: "black", top_bar: true });
+  assert.equal(colour(), "#000000");
+  page.remove();
+  assert.equal(colour(), "");
 });
 
 test("graph: a slow answer for the previous range is ignored", async () => {
@@ -342,7 +372,7 @@ test("table: Space opens a row like Enter", async () => {
 });
 
 test("the visual editor offers every documented option", () => {
-  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8"), offered = new Set();
+  const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8"), offered = new Set();
   for (const type of ["plug-energy-table", "plug-power-graph", "plug-power-flow"]) {
     const card = customElements.get(type), { schema, computeLabel, assertConfig } = card.getConfigForm();
     for (const field of schema) {

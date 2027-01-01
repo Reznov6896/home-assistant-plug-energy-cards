@@ -11,12 +11,30 @@ permissions:
   contents: read
 
 jobs:
-  hacs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  marketplace:
     runs-on: ubuntu-latest
     steps:
       - uses: hacs/action@main
         with:
-          category: plugin
+          category: integration
+
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements_test.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest
 
   cards:
     runs-on: ubuntu-latest
@@ -27,7 +45,7 @@ jobs:
           node-version: "24"
       - run: npm ci
       # read from stdin as a module: a plain `node --check` on a .js file can let a syntax error through
-      - run: node --input-type=module --check < plug-energy-cards.js
+      - run: node --input-type=module --check < custom_components/plug_energy_cards/www/plug-energy-cards.js
       - run: npm test
 
   docs:

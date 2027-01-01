@@ -1,0 +1,404 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mon abonnement",
+        "description": "Les cartes sont prêtes. Ces étapes règlent le prix qui sert aux calculs.",
+        "data": {
+          "french_tariffs": "Tarifs français"
+        },
+        "data_description": {
+          "french_tariffs": "Prix réglementés et couleurs Tempo. À couper hors de France, plus rien n'est téléchargé."
+        }
+      },
+      "source": {
+        "title": "Prix de l'électricité",
+        "data": {
+          "price_source": "Prix de l'électricité"
+        },
+        "data_description": {
+          "price_source": "Les options week-end et heures super creuses n'ont pas de tarif réglementé. Pour elles, taper ses prix."
+        }
+      },
+      "sensor": {
+        "title": "Capteur de prix",
+        "data": {
+          "price_sensor": "Capteur du prix du kWh",
+          "subscription": "Abonnement par mois"
+        },
+        "data_description": {
+          "price_sensor": "En euros ou en centimes, par kWh ou par MWh."
+        }
+      },
+      "plan": {
+        "title": "Votre contrat",
+        "data": {
+          "plan": "Option",
+          "contract_power": "Puissance du compteur"
+        },
+        "data_description": {
+          "contract_power": "Elle est sur la facture. Les prix officiels en dépendent."
+        }
+      },
+      "prices": {
+        "title": "Prix et heures",
+        "description": "Prix TTC. Les heures s'écrivent comme 22:00-06:00, avec une virgule entre deux plages.",
+        "data": {
+          "price_base": "Prix du kWh",
+          "price_peak": "Prix heures pleines",
+          "price_off_peak": "Prix heures creuses",
+          "price_super_off_peak": "Prix heures super creuses",
+          "price_tempo_blue_off_peak": "Tempo bleu, heures creuses",
+          "price_tempo_blue_peak": "Tempo bleu, heures pleines",
+          "price_tempo_white_off_peak": "Tempo blanc, heures creuses",
+          "price_tempo_white_peak": "Tempo blanc, heures pleines",
+          "price_tempo_red_off_peak": "Tempo rouge, heures creuses",
+          "price_tempo_red_peak": "Tempo rouge, heures pleines",
+          "subscription": "Abonnement par mois",
+          "off_peak_hours": "Heures creuses",
+          "off_peak_hours_summer": "Heures creuses d'été, d'avril à octobre",
+          "super_off_peak_hours": "Heures super creuses"
+        },
+        "data_description": {
+          "off_peak_hours": "Par exemple 22:30-06:30, ou 01:00-07:00, 12:30-14:30",
+          "off_peak_hours_summer": "À laisser vide si elles sont les mêmes toute l'année."
+        }
+      },
+      "plugs": {
+        "title": "Prises de la page",
+        "data": {
+          "plugs": "Prises"
+        },
+        "data_description": {
+          "plugs": "À laisser vide pour montrer toutes les prises commandables qui mesurent leur puissance."
+        }
+      },
+      "page": {
+        "title": "Aspect de la page",
+        "description": "Une icône qui va avec le nom de la prise est choisie si vous n'en mettez pas.",
+        "data": {
+          "black_page": "Noir et turquoise",
+          "plug_details": "Icônes et appareils"
+        },
+        "data_description": {
+          "black_page": "Désactivez-le pour garder le thème de votre Home Assistant.",
+          "plug_details": "Les appareils sont la petite ligne sous le nom de la prise, par exemple : PC, écran, routeur."
+        }
+      }
+    },
+    "error": {
+      "invalid_hours": "Les heures s'écrivent comme 22:00-06:00, avec une virgule entre deux plages.",
+      "own_price": "Celui-ci vient de Plug energy cards. Choisir le capteur d'une autre intégration."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mon abonnement",
+        "description": "Les cartes sont prêtes. Ces étapes règlent le prix qui sert aux calculs.",
+        "data": {
+          "french_tariffs": "Tarifs français"
+        },
+        "data_description": {
+          "french_tariffs": "Prix réglementés et couleurs Tempo. À couper hors de France, plus rien n'est téléchargé."
+        }
+      },
+      "source": {
+        "title": "Prix de l'électricité",
+        "data": {
+          "price_source": "Prix de l'électricité"
+        },
+        "data_description": {
+          "price_source": "Les options week-end et heures super creuses n'ont pas de tarif réglementé. Pour elles, taper ses prix."
+        }
+      },
+      "sensor": {
+        "title": "Capteur de prix",
+        "data": {
+          "price_sensor": "Capteur du prix du kWh",
+          "subscription": "Abonnement par mois"
+        },
+        "data_description": {
+          "price_sensor": "En euros ou en centimes, par kWh ou par MWh."
+        }
+      },
+      "plan": {
+        "title": "Votre contrat",
+        "data": {
+          "plan": "Option",
+          "contract_power": "Puissance du compteur"
+        },
+        "data_description": {
+          "contract_power": "Elle est sur la facture. Les prix officiels en dépendent."
+        }
+      },
+      "prices": {
+        "title": "Prix et heures",
+        "description": "Prix TTC. Les heures s'écrivent comme 22:00-06:00, avec une virgule entre deux plages.",
+        "data": {
+          "price_base": "Prix du kWh",
+          "price_peak": "Prix heures pleines",
+          "price_off_peak": "Prix heures creuses",
+          "price_super_off_peak": "Prix heures super creuses",
+          "price_tempo_blue_off_peak": "Tempo bleu, heures creuses",
+          "price_tempo_blue_peak": "Tempo bleu, heures pleines",
+          "price_tempo_white_off_peak": "Tempo blanc, heures creuses",
+          "price_tempo_white_peak": "Tempo blanc, heures pleines",
+          "price_tempo_red_off_peak": "Tempo rouge, heures creuses",
+          "price_tempo_red_peak": "Tempo rouge, heures pleines",
+          "subscription": "Abonnement par mois",
+          "off_peak_hours": "Heures creuses",
+          "off_peak_hours_summer": "Heures creuses d'été, d'avril à octobre",
+          "super_off_peak_hours": "Heures super creuses"
+        },
+        "data_description": {
+          "off_peak_hours": "Par exemple 22:30-06:30, ou 01:00-07:00, 12:30-14:30",
+          "off_peak_hours_summer": "À laisser vide si elles sont les mêmes toute l'année."
+        }
+      },
+      "plugs": {
+        "title": "Prises de la page",
+        "data": {
+          "plugs": "Prises"
+        },
+        "data_description": {
+          "plugs": "À laisser vide pour montrer toutes les prises commandables qui mesurent leur puissance."
+        }
+      },
+      "page": {
+        "title": "Aspect de la page",
+        "description": "Une icône qui va avec le nom de la prise est choisie si vous n'en mettez pas.",
+        "data": {
+          "black_page": "Noir et turquoise",
+          "plug_details": "Icônes et appareils"
+        },
+        "data_description": {
+          "black_page": "Désactivez-le pour garder le thème de votre Home Assistant.",
+          "plug_details": "Les appareils sont la petite ligne sous le nom de la prise, par exemple : PC, écran, routeur."
+        }
+      }
+    },
+    "error": {
+      "invalid_hours": "Les heures s'écrivent comme 22:00-06:00, avec une virgule entre deux plages.",
+      "own_price": "Celui-ci vient de Plug energy cards. Choisir le capteur d'une autre intégration."
+    }
+  },
+  "selector": {
+    "price_source": {
+      "options": {
+        "official": "Tarif réglementé, mis à jour tout seul",
+        "manual": "Je tape mes prix",
+        "sensor": "Un capteur de prix que j'ai déjà",
+        "none": "Pas de prix, seulement les cartes"
+      }
+    },
+    "plan": {
+      "options": {
+        "base": "Base",
+        "off_peak": "Heures creuses",
+        "off_peak_weekend": "Heures creuses + week-end",
+        "super_off_peak": "Heures super creuses",
+        "tempo": "Tempo"
+      }
+    },
+    "contract_power": {
+      "options": {
+        "3": "3 kVA",
+        "6": "6 kVA",
+        "9": "9 kVA",
+        "12": "12 kVA",
+        "15": "15 kVA",
+        "18": "18 kVA",
+        "24": "24 kVA",
+        "30": "30 kVA",
+        "36": "36 kVA"
+      }
+    },
+    "plug_details": {
+      "fields": {
+        "plug": {
+          "name": "Prise"
+        },
+        "icon": {
+          "name": "Icône"
+        },
+        "details": {
+          "name": "Appareils"
+        }
+      }
+    }
+  },
+  "device": {
+    "plan": {
+      "name": "Mon abonnement"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Mettre à jour"
+      }
+    },
+    "number": {
+      "price_base": {
+        "name": "Prix du kWh"
+      },
+      "price_peak": {
+        "name": "Prix heures pleines"
+      },
+      "price_off_peak": {
+        "name": "Prix heures creuses"
+      },
+      "price_super_off_peak": {
+        "name": "Prix heures super creuses"
+      },
+      "price_tempo_blue_off_peak": {
+        "name": "Tempo bleu, heures creuses"
+      },
+      "price_tempo_blue_peak": {
+        "name": "Tempo bleu, heures pleines"
+      },
+      "price_tempo_white_off_peak": {
+        "name": "Tempo blanc, heures creuses"
+      },
+      "price_tempo_white_peak": {
+        "name": "Tempo blanc, heures pleines"
+      },
+      "price_tempo_red_off_peak": {
+        "name": "Tempo rouge, heures creuses"
+      },
+      "price_tempo_red_peak": {
+        "name": "Tempo rouge, heures pleines"
+      },
+      "subscription": {
+        "name": "Abonnement par mois"
+      }
+    },
+    "select": {
+      "price_source": {
+        "name": "Prix",
+        "state": {
+          "official": "Tarif réglementé",
+          "manual": "Tapés à la main"
+        }
+      },
+      "plan": {
+        "name": "Option",
+        "state": {
+          "base": "Base",
+          "off_peak": "Heures creuses",
+          "off_peak_weekend": "Heures creuses + week-end",
+          "super_off_peak": "Heures super creuses",
+          "tempo": "Tempo"
+        }
+      },
+      "contract_power": {
+        "name": "Puissance du compteur",
+        "state": {
+          "3": "3 kVA",
+          "6": "6 kVA",
+          "9": "9 kVA",
+          "12": "12 kVA",
+          "15": "15 kVA",
+          "18": "18 kVA",
+          "24": "24 kVA",
+          "30": "30 kVA",
+          "36": "36 kVA"
+        }
+      },
+      "tempo_today": {
+        "name": "Tempo aujourd'hui",
+        "state": {
+          "blue": "Bleu",
+          "white": "Blanc",
+          "red": "Rouge"
+        }
+      },
+      "tempo_tomorrow": {
+        "name": "Tempo demain",
+        "state": {
+          "blue": "Bleu",
+          "white": "Blanc",
+          "red": "Rouge"
+        }
+      }
+    },
+    "sensor": {
+      "price": {
+        "name": "Prix du kWh en ce moment",
+        "state_attributes": {
+          "period": {
+            "name": "Période",
+            "state": {
+              "base": "Base",
+              "peak": "Heures pleines",
+              "off_peak": "Heures creuses",
+              "super_off_peak": "Heures super creuses"
+            }
+          },
+          "colour": {
+            "name": "Couleur",
+            "state": {
+              "blue": "Bleu",
+              "white": "Blanc",
+              "red": "Rouge"
+            }
+          }
+        }
+      },
+      "period": {
+        "name": "Période",
+        "state": {
+          "base": "Base",
+          "peak": "Heures pleines",
+          "off_peak": "Heures creuses",
+          "super_off_peak": "Heures super creuses"
+        }
+      },
+      "status": {
+        "name": "État",
+        "state": {
+          "official": "Prix officiels",
+          "typed": "Prix tapés à la main",
+          "waiting": "Lecture des prix officiels",
+          "no_official_price": "Pas de tarif réglementé pour cette option, prix à taper",
+          "no_colour": "Couleur Tempo inconnue, à choisir à la main",
+          "no_hours": "Horaires manquants, à remplir",
+          "source_down": "Source muette, derniers prix gardés"
+        }
+      },
+      "last_update": {
+        "name": "Dernière mise à jour"
+      }
+    },
+    "text": {
+      "off_peak_hours": {
+        "name": "Heures creuses"
+      },
+      "off_peak_hours_summer": {
+        "name": "Heures creuses d'été, d'avril à octobre"
+      },
+      "super_off_peak_hours": {
+        "name": "Heures super creuses"
+      }
+    }
+  },
+  "exceptions": {
+    "official_prices_in_use": {
+      "message": "Ce prix est officiel. Choisir d'abord les prix tapés à la main."
+    },
+    "invalid_hours": {
+      "message": "Les heures s'écrivent comme 22:00-06:00, avec une virgule entre deux plages."
+    }
+  },
+  "issues": {
+    "old_card": {
+      "title": "L'ancienne carte est encore installée",
+      "description": "La version 2 apporte les cartes elle-même. Le fichier de la version 1 est encore chargé depuis `{url}`.\n\nS'il vient du Marketplace, y désinstaller l'ancienne entrée. S'il a été copié à la main, le retirer dans Paramètres > Tableaux de bord > menu > Ressources. Les tableaux de bord ne changent pas."
+    },
+    "source_down": {
+      "title": "Prix de l'électricité pas mis à jour",
+      "description": "Les prix officiels ou les couleurs Tempo ne répondent plus depuis le {since}. Les derniers prix connus restent utilisés. Avec Tempo, la couleur du jour peut se choisir à la main."
+    }
+  }
+}

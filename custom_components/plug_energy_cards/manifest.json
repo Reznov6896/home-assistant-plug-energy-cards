@@ -1,0 +1,16 @@
+{
+  "domain": "plug_energy_cards",
+  "name": "Plug energy cards",
+  "after_dependencies": ["recorder"],
+  "categories": ["energy"],
+  "codeowners": ["@Reznov6896"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "lovelace", "websocket_api"],
+  "documentation": "https://github.com/Reznov6896/home-assistant-plug-energy-cards",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Reznov6896/home-assistant-plug-energy-cards/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "2.0.0"
+}

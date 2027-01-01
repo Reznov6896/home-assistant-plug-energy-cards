@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plug energy cards, demo with invented data</title>
 <style>
-  body { margin:0; padding:16px; font-family:Roboto, "Segoe UI", sans-serif; background:var(--page); --page:#111;
+  body { margin:0; padding:16px; font-family:Roboto, "Segoe UI", sans-serif; background:var(--page); --page:#000;
          --primary-color:#4db6ac; --primary-text-color:#e6e8eb; --secondary-text-color:#a2a7ad; --divider-color:rgba(255,255,255,.12);
          --card-background-color:#1f2226; --secondary-background-color:#2a2e33; --text-primary-color:#0b1514; --warning-color:#ffb74d; --success-color:#81c784; }
   body.light { --page:#f2f3f5; --primary-color:#00796b; --primary-text-color:#1c1e21; --secondary-text-color:#5f656b; --divider-color:rgba(0,0,0,.12);
@@ -21,7 +21,7 @@
 <script type="module">
 // Stand-ins for the two Home Assistant elements the cards use. Open with ?light, ?lang=fr or ?card=plug-power-graph.
 customElements.define("ha-card", class extends HTMLElement {
-  connectedCallback() { this.style.cssText = "background:var(--card-background-color); border-radius:12px;"; }
+  connectedCallback() { this.style.cssText = "background:var(--card-background-color); border-radius:var(--ha-card-border-radius, 12px);"; }
 });
 customElements.define("ha-icon", class extends HTMLElement {
   connectedCallback() {
@@ -30,14 +30,14 @@ customElements.define("ha-icon", class extends HTMLElement {
   }
 });
 const { fakeHass, cards } = await import("./fake-hass.js");
-await import("../plug-energy-cards.js");
+await import("../custom_components/plug_energy_cards/www/plug-energy-cards.js");
 const q = new URLSearchParams(location.search);
 document.body.classList.toggle("light", q.has("light"));
 const hass = fakeHass({ language: q.get("lang") ?? "en", now: q.has("now") ? Number(q.get("now")) : Date.now() });
 for (const [type, config] of Object.entries(cards)) {
   if (q.has("card") && q.get("card") !== type) continue;
   const card = document.createElement(type);
-  card.setConfig(config);
+  card.setConfig(q.has("light") ? config : { ...config, look: "black" });
   document.querySelector("main").append(card);
   card.hass = hass;
 }

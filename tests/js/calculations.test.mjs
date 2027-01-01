@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { cards, HOUR } from "./setup.mjs";
 
 const { addRows, stepMeans, axisStep, dayStart, monthStart } = cards;
-const file = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+const file = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), "utf8");
 
 test("each hour is charged at its own price", () => {
   const rows = [{ start: 0, change: 2 }, { start: HOUR, change: 1 }];
@@ -69,7 +69,8 @@ test("without a time zone, or with one the browser doesn't know, the browser's i
 });
 
 test("one version everywhere", () => {
-  const version = /const VERSION = "(.+)"/.exec(file("plug-energy-cards.js"))[1];
+  const version = /const VERSION = "(.+)"/.exec(file("custom_components/plug_energy_cards/www/plug-energy-cards.js"))[1];
+  assert.equal(JSON.parse(file("custom_components/plug_energy_cards/manifest.json")).version, version);
   assert.equal(JSON.parse(file("package.json")).version, version);
   assert.equal(JSON.parse(file("package-lock.json")).version, version);
   assert.equal(/^## (\S+)/m.exec(file("CHANGELOG.md"))[1], version);

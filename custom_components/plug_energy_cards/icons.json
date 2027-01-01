@@ -1,0 +1,83 @@
+{
+  "entity": {
+    "button": {
+      "refresh": {
+        "default": "mdi:cloud-sync"
+      }
+    },
+    "number": {
+      "price_base": {
+        "default": "mdi:cash"
+      },
+      "price_peak": {
+        "default": "mdi:cash"
+      },
+      "price_off_peak": {
+        "default": "mdi:cash"
+      },
+      "price_super_off_peak": {
+        "default": "mdi:cash"
+      },
+      "price_tempo_blue_off_peak": {
+        "default": "mdi:cash"
+      },
+      "price_tempo_blue_peak": {
+        "default": "mdi:cash"
+      },
+      "price_tempo_white_off_peak": {
+        "default": "mdi:cash"
+      },
+      "price_tempo_white_peak": {
+        "default": "mdi:cash"
+      },
+      "price_tempo_red_off_peak": {
+        "default": "mdi:cash"
+      },
+      "price_tempo_red_peak": {
+        "default": "mdi:cash"
+      },
+      "subscription": {
+        "default": "mdi:calendar-month"
+      }
+    },
+    "select": {
+      "price_source": {
+        "default": "mdi:cloud-sync"
+      },
+      "plan": {
+        "default": "mdi:clock-time-four-outline"
+      },
+      "contract_power": {
+        "default": "mdi:flash"
+      },
+      "tempo_today": {
+        "default": "mdi:palette"
+      },
+      "tempo_tomorrow": {
+        "default": "mdi:palette-outline"
+      }
+    },
+    "sensor": {
+      "price": {
+        "default": "mdi:cash-clock"
+      },
+      "period": {
+        "default": "mdi:clock-outline"
+      },
+      "status": {
+        "default": "mdi:information-outline"
+      }
+    },
+    "text": {
+      "off_peak_hours": {
+        "default": "mdi:clock-outline"
+      },
+      "off_peak_hours_summer": {
+        "default": "mdi:white-balance-sunny"
+      },
+      "super_off_peak_hours": {
+        "default": "mdi:weather-night"
+      }
+    }
+  }
+}

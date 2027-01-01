@@ -1,0 +1,404 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Electricity plan",
+        "description": "The cards are ready to use. These steps set the price they count with.",
+        "data": {
+          "french_tariffs": "French tariffs"
+        },
+        "data_description": {
+          "french_tariffs": "Official regulated prices and Tempo colours. Turn it off outside France, nothing is downloaded then."
+        }
+      },
+      "source": {
+        "title": "Price of the electricity",
+        "data": {
+          "price_source": "Price of the electricity"
+        },
+        "data_description": {
+          "price_source": "The weekend and super off-peak plans have no official price. For those, type yours."
+        }
+      },
+      "sensor": {
+        "title": "Price sensor",
+        "data": {
+          "price_sensor": "Sensor with the price of a kWh",
+          "subscription": "Subscription per month"
+        },
+        "data_description": {
+          "price_sensor": "In your currency or in cents, per kWh or per MWh."
+        }
+      },
+      "plan": {
+        "title": "Your plan",
+        "data": {
+          "plan": "Plan",
+          "contract_power": "Contract power"
+        },
+        "data_description": {
+          "contract_power": "It is on your bill. The official prices depend on it."
+        }
+      },
+      "prices": {
+        "title": "Prices and hours",
+        "description": "Prices with tax. Hours are written like 22:00-06:00, with a comma between two ranges.",
+        "data": {
+          "price_base": "Price",
+          "price_peak": "Peak price",
+          "price_off_peak": "Off-peak price",
+          "price_super_off_peak": "Super off-peak price",
+          "price_tempo_blue_off_peak": "Tempo blue, off-peak",
+          "price_tempo_blue_peak": "Tempo blue, peak",
+          "price_tempo_white_off_peak": "Tempo white, off-peak",
+          "price_tempo_white_peak": "Tempo white, peak",
+          "price_tempo_red_off_peak": "Tempo red, off-peak",
+          "price_tempo_red_peak": "Tempo red, peak",
+          "subscription": "Subscription per month",
+          "off_peak_hours": "Off-peak hours",
+          "off_peak_hours_summer": "Off-peak hours, April to October",
+          "super_off_peak_hours": "Super off-peak hours"
+        },
+        "data_description": {
+          "off_peak_hours": "For example 22:30-06:30, or 01:00-07:00, 12:30-14:30",
+          "off_peak_hours_summer": "Leave it empty if they are the same all year."
+        }
+      },
+      "plugs": {
+        "title": "Plugs on the page",
+        "data": {
+          "plugs": "Plugs"
+        },
+        "data_description": {
+          "plugs": "Leave it empty to show every plug that can be switched and reports its power."
+        }
+      },
+      "page": {
+        "title": "Look of the page",
+        "description": "An icon that goes with the name of the plug is picked when you leave it empty.",
+        "data": {
+          "black_page": "Black and turquoise",
+          "plug_details": "Icons and appliances"
+        },
+        "data_description": {
+          "black_page": "Turn it off to keep the theme of your Home Assistant.",
+          "plug_details": "The appliances are the small line under the name of the plug, for example: PC, monitor, router."
+        }
+      }
+    },
+    "error": {
+      "invalid_hours": "Write the hours like 22:00-06:00, with a comma between two ranges.",
+      "own_price": "This one comes from Plug energy cards itself. Pick the sensor of another integration."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Electricity plan",
+        "description": "The cards are ready to use. These steps set the price they count with.",
+        "data": {
+          "french_tariffs": "French tariffs"
+        },
+        "data_description": {
+          "french_tariffs": "Official regulated prices and Tempo colours. Turn it off outside France, nothing is downloaded then."
+        }
+      },
+      "source": {
+        "title": "Price of the electricity",
+        "data": {
+          "price_source": "Price of the electricity"
+        },
+        "data_description": {
+          "price_source": "The weekend and super off-peak plans have no official price. For those, type yours."
+        }
+      },
+      "sensor": {
+        "title": "Price sensor",
+        "data": {
+          "price_sensor": "Sensor with the price of a kWh",
+          "subscription": "Subscription per month"
+        },
+        "data_description": {
+          "price_sensor": "In your currency or in cents, per kWh or per MWh."
+        }
+      },
+      "plan": {
+        "title": "Your plan",
+        "data": {
+          "plan": "Plan",
+          "contract_power": "Contract power"
+        },
+        "data_description": {
+          "contract_power": "It is on your bill. The official prices depend on it."
+        }
+      },
+      "prices": {
+        "title": "Prices and hours",
+        "description": "Prices with tax. Hours are written like 22:00-06:00, with a comma between two ranges.",
+        "data": {
+          "price_base": "Price",
+          "price_peak": "Peak price",
+          "price_off_peak": "Off-peak price",
+          "price_super_off_peak": "Super off-peak price",
+          "price_tempo_blue_off_peak": "Tempo blue, off-peak",
+          "price_tempo_blue_peak": "Tempo blue, peak",
+          "price_tempo_white_off_peak": "Tempo white, off-peak",
+          "price_tempo_white_peak": "Tempo white, peak",
+          "price_tempo_red_off_peak": "Tempo red, off-peak",
+          "price_tempo_red_peak": "Tempo red, peak",
+          "subscription": "Subscription per month",
+          "off_peak_hours": "Off-peak hours",
+          "off_peak_hours_summer": "Off-peak hours, April to October",
+          "super_off_peak_hours": "Super off-peak hours"
+        },
+        "data_description": {
+          "off_peak_hours": "For example 22:30-06:30, or 01:00-07:00, 12:30-14:30",
+          "off_peak_hours_summer": "Leave it empty if they are the same all year."
+        }
+      },
+      "plugs": {
+        "title": "Plugs on the page",
+        "data": {
+          "plugs": "Plugs"
+        },
+        "data_description": {
+          "plugs": "Leave it empty to show every plug that can be switched and reports its power."
+        }
+      },
+      "page": {
+        "title": "Look of the page",
+        "description": "An icon that goes with the name of the plug is picked when you leave it empty.",
+        "data": {
+          "black_page": "Black and turquoise",
+          "plug_details": "Icons and appliances"
+        },
+        "data_description": {
+          "black_page": "Turn it off to keep the theme of your Home Assistant.",
+          "plug_details": "The appliances are the small line under the name of the plug, for example: PC, monitor, router."
+        }
+      }
+    },
+    "error": {
+      "invalid_hours": "Write the hours like 22:00-06:00, with a comma between two ranges.",
+      "own_price": "This one comes from Plug energy cards itself. Pick the sensor of another integration."
+    }
+  },
+  "selector": {
+    "price_source": {
+      "options": {
+        "official": "Official French prices, updated on their own",
+        "manual": "I type my prices",
+        "sensor": "A price sensor I already have",
+        "none": "No price, only the cards"
+      }
+    },
+    "plan": {
+      "options": {
+        "base": "Same price all day",
+        "off_peak": "Peak and off-peak",
+        "off_peak_weekend": "Peak and off-peak, weekend off-peak",
+        "super_off_peak": "Peak, off-peak and super off-peak",
+        "tempo": "Tempo"
+      }
+    },
+    "contract_power": {
+      "options": {
+        "3": "3 kVA",
+        "6": "6 kVA",
+        "9": "9 kVA",
+        "12": "12 kVA",
+        "15": "15 kVA",
+        "18": "18 kVA",
+        "24": "24 kVA",
+        "30": "30 kVA",
+        "36": "36 kVA"
+      }
+    },
+    "plug_details": {
+      "fields": {
+        "plug": {
+          "name": "Plug"
+        },
+        "icon": {
+          "name": "Icon"
+        },
+        "details": {
+          "name": "Appliances"
+        }
+      }
+    }
+  },
+  "device": {
+    "plan": {
+      "name": "Electricity plan"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Update now"
+      }
+    },
+    "number": {
+      "price_base": {
+        "name": "Price"
+      },
+      "price_peak": {
+        "name": "Peak price"
+      },
+      "price_off_peak": {
+        "name": "Off-peak price"
+      },
+      "price_super_off_peak": {
+        "name": "Super off-peak price"
+      },
+      "price_tempo_blue_off_peak": {
+        "name": "Tempo blue, off-peak"
+      },
+      "price_tempo_blue_peak": {
+        "name": "Tempo blue, peak"
+      },
+      "price_tempo_white_off_peak": {
+        "name": "Tempo white, off-peak"
+      },
+      "price_tempo_white_peak": {
+        "name": "Tempo white, peak"
+      },
+      "price_tempo_red_off_peak": {
+        "name": "Tempo red, off-peak"
+      },
+      "price_tempo_red_peak": {
+        "name": "Tempo red, peak"
+      },
+      "subscription": {
+        "name": "Subscription per month"
+      }
+    },
+    "select": {
+      "price_source": {
+        "name": "Prices",
+        "state": {
+          "official": "Official French prices",
+          "manual": "Typed prices"
+        }
+      },
+      "plan": {
+        "name": "Plan",
+        "state": {
+          "base": "Same price all day",
+          "off_peak": "Peak and off-peak",
+          "off_peak_weekend": "Peak and off-peak, weekend off-peak",
+          "super_off_peak": "Peak, off-peak and super off-peak",
+          "tempo": "Tempo"
+        }
+      },
+      "contract_power": {
+        "name": "Contract power",
+        "state": {
+          "3": "3 kVA",
+          "6": "6 kVA",
+          "9": "9 kVA",
+          "12": "12 kVA",
+          "15": "15 kVA",
+          "18": "18 kVA",
+          "24": "24 kVA",
+          "30": "30 kVA",
+          "36": "36 kVA"
+        }
+      },
+      "tempo_today": {
+        "name": "Tempo today",
+        "state": {
+          "blue": "Blue",
+          "white": "White",
+          "red": "Red"
+        }
+      },
+      "tempo_tomorrow": {
+        "name": "Tempo tomorrow",
+        "state": {
+          "blue": "Blue",
+          "white": "White",
+          "red": "Red"
+        }
+      }
+    },
+    "sensor": {
+      "price": {
+        "name": "Price per kWh",
+        "state_attributes": {
+          "period": {
+            "name": "Period",
+            "state": {
+              "base": "Same price all day",
+              "peak": "Peak",
+              "off_peak": "Off-peak",
+              "super_off_peak": "Super off-peak"
+            }
+          },
+          "colour": {
+            "name": "Colour",
+            "state": {
+              "blue": "Blue",
+              "white": "White",
+              "red": "Red"
+            }
+          }
+        }
+      },
+      "period": {
+        "name": "Period",
+        "state": {
+          "base": "Same price all day",
+          "peak": "Peak",
+          "off_peak": "Off-peak",
+          "super_off_peak": "Super off-peak"
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "official": "Official prices",
+          "typed": "Typed prices",
+          "waiting": "Reading the official prices",
+          "no_official_price": "No official price for this plan, type yours",
+          "no_colour": "Tempo colour unknown, pick it by hand",
+          "no_hours": "Hours missing, fill them in",
+          "source_down": "Source not answering, last prices kept"
+        }
+      },
+      "last_update": {
+        "name": "Last update"
+      }
+    },
+    "text": {
+      "off_peak_hours": {
+        "name": "Off-peak hours"
+      },
+      "off_peak_hours_summer": {
+        "name": "Off-peak hours, April to October"
+      },
+      "super_off_peak_hours": {
+        "name": "Super off-peak hours"
+      }
+    }
+  },
+  "exceptions": {
+    "official_prices_in_use": {
+      "message": "This price is an official one. Choose typed prices first."
+    },
+    "invalid_hours": {
+      "message": "Write the hours like 22:00-06:00, with a comma between two ranges."
+    }
+  },
+  "issues": {
+    "old_card": {
+      "title": "The old plug energy card is still installed",
+      "description": "Version 2 brings the cards itself. The file of version 1 is still loaded from `{url}`.\n\nIf it came from the Marketplace, uninstall the old entry there. If you copied it by hand, delete it in Settings > Dashboards > menu > Resources. Your dashboards don't need any change."
+    },
+    "source_down": {
+      "title": "Electricity prices not updated",
+      "description": "The official prices or the Tempo colours can't be read since {since}. The last known prices stay in use. With Tempo, you can pick the colour of the day by hand."
+    }
+  }
+}

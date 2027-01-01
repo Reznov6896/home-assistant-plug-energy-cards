@@ -1,0 +1,5 @@
+# Same version as the oldest Home Assistant this integration supports.
+pytest-homeassistant[bluetooth]==2026.12.2
+# the frontend that version ships with
+home-assistant-frontend==20261125.5
+ruff==0.17.8
